@@ -15,7 +15,7 @@ public class MemberDto {
     private Date date_of_birth;
     private MemberGender gender;
     private Date join_date;
-    private MembershipStatus membershipStatus;
+    private MembershipStatus membership_status;
     private LocalDateTime created_at;
 
 
