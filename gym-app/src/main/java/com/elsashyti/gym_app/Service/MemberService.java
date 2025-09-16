@@ -8,6 +8,9 @@ import com.elsashyti.gym_app.Service.ServiceInterface.MemberServiceInterface;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Map;
+
 @Service
 public class MemberService implements MemberServiceInterface {
     @Autowired
@@ -28,20 +31,21 @@ public class MemberService implements MemberServiceInterface {
     }
 
     @Override
-    public MemberDto updateMember(MemberDto memberDto) {
-        Member member = memberRepository.findById(memberDto.getMember_id()).orElseThrow(()->new RuntimeException("member not founf"));
-
-        member.setFirst_name(memberDto.getFirst_name());
-        member.setLast_Name(memberDto.getLast_name());
-        member.setJoin_date(memberDto.getJoin_date());
-        member.setEmail(memberDto.getEmail());
-        member.setGender(memberDto.getGender());
-        member.setCreatedAt(memberDto.getCreated_at());
-        member.setDate_of_birth(memberDto.getDate_of_birth());
-        member.setPhone(memberDto.getPhone());
-        member.setMembership_status(memberDto.getMembership_status());
-        return mapper.toDto(memberRepository.save(member));
+    public List<MemberDto> getAllMembers(MemberDto memberDto) {
+        return memberRepository.findAll().stream().map(mapper::toDto).toList();
     }
+
+    @Override
+    public MemberDto updateMember(MemberDto memberDto) {
+        return mapper.toDto(memberRepository.save(mapper.toEntity(memberDto)));
+    }
+
+   /* @Override
+    public MemberDto updateMember1(Integer idMembers, Map<String, Object> updates) {
+        MemberDto memberDto= mapper.toDto(memberRepository.findById(idMembers).orElse(null));
+        return mapper.toDto(memberRepository.save(mapper.toEntity(memberDto)));
+
+    }*/
 
     @Override
     public MemberDto deleteMember(Integer idMembers) {

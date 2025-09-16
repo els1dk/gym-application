@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
 @RequiredArgsConstructor
 @CrossOrigin(origins="*")
 @RestController
@@ -14,8 +17,13 @@ import org.springframework.web.bind.annotation.*;
 public class MemberController {
     @Autowired
     private MemberServiceInterface memberServiceInterface;
-    @GetMapping("/getMembersById")
-    public MemberDto getMembersById(@Validated @RequestParam(name = "id")Integer idMembers){
+    @GetMapping
+    public List<MemberDto> getAllMembers(MemberDto memberDto){
+        return memberServiceInterface.getAllMembers(memberDto);
+
+    }
+    @GetMapping("/getMembersById/{id}")
+    public MemberDto getMembersById(@PathVariable("id") Integer idMembers){
         return memberServiceInterface.getMembersById(idMembers);
     }
 
@@ -24,13 +32,18 @@ public class MemberController {
         return memberServiceInterface.createMember(memberDto);
     }
 
-    @PutMapping("/updateMember")
-    public MemberDto updateMember(@Validated @RequestBody MemberDto memberDto) {
+    @PutMapping("/updateMember/{id}")
+    public MemberDto updateMember(@PathVariable("id") @RequestBody MemberDto memberDto) {
         return memberServiceInterface.updateMember(memberDto);
     }
 
-    @DeleteMapping("/deleteMember")
-    public MemberDto deleteMember(@Validated @RequestParam(name = "id") Integer idMembers) {
+    /*@PatchMapping("/updateMember/{id}")
+    public MemberDto updateMember1(@PathVariable("id") Integer idMembers, @RequestBody Map<String,Object> updates) {
+        return memberServiceInterface.updateMember(idMembers,updates);
+    }*/
+
+    @DeleteMapping("/deleteMember/{id}")
+    public MemberDto deleteMember(@PathVariable("id")Integer idMembers) {
         return memberServiceInterface.deleteMember(idMembers);
     }
 
