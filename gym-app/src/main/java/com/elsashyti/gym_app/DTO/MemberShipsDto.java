@@ -1,7 +1,13 @@
 package com.elsashyti.gym_app.DTO;
 
-import java.time.LocalDateTime;
+import lombok.*;
 
+import java.time.LocalDateTime;
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class MemberShipsDto {
     private Integer membership_id;
     private String name;

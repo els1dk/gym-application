@@ -12,7 +12,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/gymapp")
+@RequestMapping("/gymapp/users")
 public class UsersController {
     @Autowired
     private UserRoleServiceInterface userRoleServiceInterface;

@@ -6,9 +6,10 @@ import com.elsashyti.gym_app.Mapper.MapperInterface.UserMapperInterface;
 import com.elsashyti.gym_app.Repository.UserRepository;
 import com.elsashyti.gym_app.Service.ServiceInterface.UserRoleServiceInterface;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Service
 public class UserRoleService implements UserRoleServiceInterface {
     @Autowired
     private UserMapperInterface mapper;

@@ -13,7 +13,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 @CrossOrigin(origins="*")
 @RestController
-@RequestMapping("/gymapp")
+@RequestMapping("/gymapp/members")
 public class MemberController {
     @Autowired
     private MemberServiceInterface memberServiceInterface;

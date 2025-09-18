@@ -3,7 +3,9 @@ package com.elsashyti.gym_app.Mapper;
 import com.elsashyti.gym_app.DTO.UsersDto;
 import com.elsashyti.gym_app.Entity.Users;
 import com.elsashyti.gym_app.Mapper.MapperInterface.UserMapperInterface;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UserMapper implements UserMapperInterface {
     @Override
     public UsersDto toDto(Users entity) {
