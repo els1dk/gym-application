@@ -1,9 +1,14 @@
 package com.elsashyti.gym_app.DTO;
 
 import com.elsashyti.gym_app.Enum.MemberSubscriptionStatus;
+import lombok.*;
 
 import java.util.Date;
-
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class MemberSubscriptionsDto {
     private Integer subscription_id;
     private Integer member_id;

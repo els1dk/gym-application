@@ -1,4 +1,4 @@
 --Rregullova requestMapping te te dy controller smund ta kene te dy gymapp qe programi te bej mapping sdi si ta ndaj nga user
 dhe members prandaj /gymapp/members fhe /gymapp/userrs
 
---pyet per patch mapping tek update
+--pyet per patch mapping tek update njesoj si put krijimi i funksionit
