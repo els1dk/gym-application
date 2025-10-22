@@ -17,7 +17,13 @@ public class TrainerAssignmentService implements TrainerAssignmentsServiceInterf
     private TrainerAssignmentRepository repository;
     @Override
     public TrainerAssignmentDto createAssignments(TrainerAssignmentDto trainerAssignmentDto) {
-        return mapper.toDto(repository.save(mapper.toEntity(trainerAssignmentDto)));
+        TrainerAssignments trainerAssignments=mapper.toEntity(trainerAssignmentDto);
+        boolean alrAssigned=repository.existsMember_id(
+                trainerAssignments.getMember_id());
+        if (alrAssigned){
+            throw  new IllegalArgumentException("The trainer is alr assigned to a client");
+        }
+        return mapper.toDto(repository.save(trainerAssignments));
     }
 
     @Override

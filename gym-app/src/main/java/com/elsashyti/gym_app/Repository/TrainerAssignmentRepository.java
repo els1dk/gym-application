@@ -6,5 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TrainerAssignmentRepository extends JpaRepository<TrainerAssignments,Integer> {
+    boolean existsMember_id(Integer member_id);
 
 }
