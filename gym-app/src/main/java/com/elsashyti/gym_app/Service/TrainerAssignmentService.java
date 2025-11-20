@@ -21,7 +21,7 @@ public class TrainerAssignmentService implements TrainerAssignmentsServiceInterf
         boolean alrAssigned=repository.existsMember_id(
                 trainerAssignments.getMember_id());
         if (alrAssigned){
-            throw  new IllegalArgumentException("The trainer is already assigned to a client");
+            throw  new IllegalArgumentException("The trainer is alr assigned to a client");
         }
         return mapper.toDto(repository.save(trainerAssignments));
     }
