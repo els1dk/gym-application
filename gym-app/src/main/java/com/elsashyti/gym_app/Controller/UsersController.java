@@ -28,7 +28,7 @@ public class UsersController {
     public UsersDto createUsers(@Validated @RequestBody UsersDto usersDto){
         return userRoleServiceInterface.createUser(usersDto);
     }
-    @PutMapping("/updateUsers/{id}")
+    @PatchMapping("/updateUsers/{id}")
     public  UsersDto updateUsers(@PathVariable("id") @RequestBody UsersDto usersDto)
     {
         return userRoleServiceInterface.updateUsers(usersDto);
