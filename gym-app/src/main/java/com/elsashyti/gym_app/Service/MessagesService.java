@@ -55,4 +55,15 @@ public class MessagesService implements MessagesServiceInterface {
         return deleted;
     }
 
+    @Override
+    public List<MessagesDto> getConversation(Integer user1, Integer user2) {
+        return repository
+                .getMessages(
+                        user1, user2,
+                        user2, user1
+                )
+                .stream()
+                .map(mapper::toDto)
+                .toList();
+    }
 }

@@ -16,4 +16,6 @@ public interface MessagesServiceInterface {
 
     MessagesDto deleteMessage(Integer messageId);
 
+    List<MessagesDto> getConversation(Integer user1, Integer user2);
+
 }

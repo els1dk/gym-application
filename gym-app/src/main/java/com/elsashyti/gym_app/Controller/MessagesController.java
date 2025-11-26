@@ -42,4 +42,12 @@ public class MessagesController {
         return service.deleteMessage(id);
     }
 
+    @GetMapping("/conversation/{user1}/{user2}")
+    public List<MessagesDto> getConversation(
+            @PathVariable Integer user1,
+            @PathVariable Integer user2
+    ) {
+        return service.getConversation(user1, user2);
+    }
+
 }

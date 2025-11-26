@@ -2,3 +2,11 @@
 dhe members prandaj /gymapp/members fhe /gymapp/userrs
 
 --pyet per patch mapping tek update njesoj si put krijimi i funksionit
+
+
+tek message history task kam perdorur two senders dhe two receivers pasi we do return the
+messages from both the sides like a real chat
+lets say:
+a->b
+b->a
+
